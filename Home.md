@@ -28,6 +28,6 @@ in five different blocks of information:
 5. **Other species mitogenomes** (Optional): Sequence of other mitogenomes from different species, these species can 
     have or not double uniparental inheritance also, or not.
 
-We present an example of settings file [here].
+We present an example of settings file [here](https://github.com/manuelsmendoza/mytosex/blob/master/settings.yaml).
 
 ## Study case settings
