@@ -14,8 +14,8 @@ python mytosex.py settings.yaml
 ```
 
 ## Settings description
-The different options to use in the analysis can be passed to `MyToSex` using a `yaml`. This file can ben separated 
-in five different blocks of information:
+The different options to use in the analysis can be passed to `MyToSex` using a `yaml` file, which can be separated 
+into five blocks of information:
 1. **Resources** (Optional): Assign the computational resources (number of threads and maximum memory) to use. If this 
     information is not provided, then all the threads and the whole memory will be employed.
 2. **Output directory**: The directory path to store the result.
@@ -29,5 +29,3 @@ in five different blocks of information:
     have or not double uniparental inheritance also, or not.
 
 We present an example of settings file [here](https://github.com/manuelsmendoza/mytosex/blob/master/settings.yaml).
-
-## Study case settings
