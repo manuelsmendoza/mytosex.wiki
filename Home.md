@@ -9,30 +9,53 @@ additional analysis to bring more support to the results, the first is based on 
 metrics quantified previously and, the other, is a phylogenetic analysis of protein-coding genes extracted from the 
 samples and from other species.
 
-## Metrics
-### Genome coverage
-### Sequencing depth
-### Sequencing depth uniformity
+The metrics that we use to predict the sex of the samples as input for the neural network are the following:
+- Genome coverage: Percentage of positions covered by at least one read. 
+- Mean sequencing depth: Number of reads that support each sequence position (in average).
+- Sequencing depth uniformity: Dispersion of sequencing depth along the sequence. 
 
+More information about this metrics are discussed in the following article: 
+[Sims *et al*., 2014](https://www.nature.com/articles/nrg3642).
 
-# Implementation
-`MyToSex` infers the sex of some bivalves species based on the mitochondrial genomes content. It is distributed under 
-MIT license and its code is freely available in this repository and can be installed as follows:
+## Example
+In this case, we have a genome of reference with 25bp of length, and we have sequenced four reads of 10bp of length. 
+The alignment of these reads is showed below. In the bottom is calculated the sequencing depth of each position. The
+sequencing depth of each nucleotide can vary from 0 to the number of reads sequenced.
 
-```shell
-conda create --yes --name mytosex_env
-conda install --yes --name mytosex_env --channel channel_name mythosex [...] 
+In this case, the coverage of the genome was 100% because all the positions are covered by at least one read, and the
+sequencing depth in average was 1.6 (the mean os depth at each position). Finally, the uniformity of the depth was 
+estimated using the Gini coefficient, whose value was 0.24; that indicates a relative equality of the coverage. 
+```text
+seq:	AACTTGAAACATAAGCGTGTGGCTA
+```
+```text
+r01:	AACTTGAAAC
+r02:	      AAACATAAGC
+r03:	       AACATAAGCG
+r04:	               CGTGTGGCTA
+```
+```text
+sqd:	1111112333222223211111111
 ```
 
-`MyToSex` can be used as follows:
+# Implementation and usage
+`MyToSex` is an open-source tools written in [Python3](https://www.python.org) that requires multiple modules.
+This tool can be installed as follows.
+
 ```shell
-conda activate mytosex_env 
-python mytosex.py settings.yaml
+# Clone the repository
+git clone https://github.com/manuelsmendoza/mytosex.git
+
+# Create the conda environment
+cd mytosex && conda env create --file environment.yaml
+
+# Add it to the PATH
+export PATH=$PATH:$PWD
 ```
 
-## Settings description
-The different options to use in the analysis can be passed to `MyToSex` using a `yaml` file, which can be separated 
-into five blocks of information:
+To use `MyToSex` we only need a [`yaml`](https://yaml.org) file containing the settings value to run the analysis. 
+These values can be classified in five different statements:
+
 1. **Resources** (Optional): Assign the computational resources (number of threads and maximum memory) to use. If this 
     information is not provided, then all the threads and the whole memory will be employed.
 2. **Output directory**: The directory path to store the result.
