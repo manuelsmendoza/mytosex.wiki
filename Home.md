@@ -1,3 +1,20 @@
+# Introduction
+There are many genes whose expression is strongly influence by the sex, introducing some bias in the results of gene 
+expression analysis and make necessary the individual sexation of each sample previously to sequencing. However, the 
+sex determination in some marine invertebrates involved the observation of gametes or mature gonads which are no 
+always available so here we present a novel tools to determine the sex of marine bivalves based on a special mechanisms 
+of mitochondria inheritance. Our tool filter the reads that belong to the mitogenomes from the rest of RNA-Seq reads 
+and after that quantify multiple metrics to infer the sex of the individual sex. Furthermore, we also implemented 
+additional analysis to bring more support to the results, the first is based on dimensional reduction of multiple 
+metrics quantified previously and, the other, is a phylogenetic analysis of protein-coding genes extracted from the 
+samples and from other species.
+
+## Metrics
+### Genome coverage
+### Sequencing depth
+### Sequencing depth uniformity
+
+
 # Implementation
 `MyToSex` infers the sex of some bivalves species based on the mitochondrial genomes content. It is distributed under 
 MIT license and its code is freely available in this repository and can be installed as follows:
