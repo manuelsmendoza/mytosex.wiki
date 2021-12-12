@@ -41,7 +41,6 @@ sqd:	1111112333222223211111111
 # Implementation and usage
 `MyToSex` is an open-source tools written in [Python3](https://www.python.org) that requires multiple modules.
 This tool can be installed as follows.
-
 ```shell
 # Clone the repository
 git clone https://github.com/manuelsmendoza/mytosex.git
@@ -53,19 +52,65 @@ cd mytosex && conda env create --file environment.yaml
 export PATH=$PATH:$PWD
 ```
 
-To use `MyToSex` we only need a [`yaml`](https://yaml.org) file containing the settings value to run the analysis. 
-These values can be classified in five different statements:
+To use `MyToSex` we only need a [`yaml`](https://yaml.org) file containing the settings value to run the analysis.
+```shell
+# Using example
+python mytosex.py settings.yaml
+```
 
+These values can be classified in five different statements:
 1. **Resources** (Optional): Assign the computational resources (number of threads and maximum memory) to use. If this 
-    information is not provided, then all the threads and the whole memory will be employed.
+   information is not provided, then all the threads and the whole memory will be employed.
+   ```text
+   numb_threads: 24
+   max_memory: 32
+   ```
 2. **Output directory**: The directory path to store the result.
+   ```text
+   output_dir: /abs_path/output_directory 
+   ```
 3. **Mitotypes of references**: Both mitotypes (mtF and mtM) from the specie that we are analysing. 
-    This information can be stored locally so, only the path is required; but it also can be fetched from the NCBI
-    Nucleotide database, providing the sequence accession. If the references are fetched from the database, an alias 
-    will be required to identify them together with a common name.
+   This information can be stored locally so, only the path is required; but it also can be fetched from the NCBI
+   Nucleotide database, providing the sequence accession. 
+   ```text
+   reference:
+      alias: ref_abbrev
+      mtf: NCBI_ACCESSION
+      mtm: /abs_path/mtm_ref
+   ```
 4. **Samples reads**: Specify the sample alias and the path to the reads. The samples can be single-end or paired-end 
-    and can ben fetched from the NCBI SRA database if required.
+   and can ben fetched from the NCBI SRA database if required.
+   ```text
+   samples:
+      sample_01:
+         alias: sample_one
+         accession: NCBI_ACCESSION
+      sample_02:
+         alias: sample_two
+         forward: /abs_path/sample_one_1.fastq.gz
+         reverse: /abs_path/sample_one_2.fastq.gz
+      sample_03:
+         alias: sample_three
+         single: /abs_path/sample_three.fastq.gz
+      ...
+   ```
 5. **Other species mitogenomes** (Optional): Sequence of other mitogenomes from different species, these species can 
-    have or not double uniparental inheritance also, or not.
+   have or not double uniparental inheritance also, or not.
+   ```text
+   other_spp:
+      specie_01:
+         alias: specie_one
+         mtf: NCBI_ACCESSION 
+         mtm: NCBI_ACCESSION
+      specie_02:
+         alias: specie_two
+         mt: NCBI_accession
+      ...
+   ```
 
 We present an example of settings file [here](https://github.com/manuelsmendoza/mytosex/blob/master/settings.yaml).
+All the samples and sequences, including other species mitogenomes and the references, **requires** an alias to 
+identify them. It may be a user-friendly name to call the sample or sequence. The reads and mitogenomes can be fetched 
+from the different NCBI databases is their accession are provided (them are detected automatically).
+
+
