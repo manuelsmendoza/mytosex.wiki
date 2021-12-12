@@ -125,3 +125,7 @@ will be used by default. The abbreviations that use for the different genes are 
 - alias_mt#_ATP#: ATP Synthase Membrane Subunit (6 and 8). 
 
 # Artificial neural network training
+The double uniparental inheritance of mitogenomes is a mechanism present in some marine mussels and clams 
+(from Orders [Mytiloida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=6546&lvl=3&lin=f&keep=1&srchmode=1&unlock) 
+and [Venerida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=6580&lvl=3&lin=f&keep=1&srchmode=1&unlock)) 
+and freshwater mussels (Order [Unionida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=47521&lvl=3&lin=f&keep=1&srchmode=1&unlock)).
