@@ -71,7 +71,9 @@ These values can be classified in five different statements:
    ```
 3. **Mitotypes of references**: Both mitotypes (mtF and mtM) from the specie that we are analysing. 
    This information can be stored locally so, only the path is required; but it also can be fetched from the NCBI
-   Nucleotide database, providing the sequence accession. 
+   Nucleotide database, providing the sequence accession. In addition to the sequences itself, the user have to 
+   provide the annotation ([gff format](https://m.ensembl.org/info/website/upload/gff.html)) and the coordinates 
+   of the CDS ([bed format](https://useast.ensembl.org/info/website/upload/bed.html)). 
    ```text
    reference:
       alias: ref_abbrev
@@ -113,4 +115,11 @@ All the samples and sequences, including other species mitogenomes and the refer
 identify them. It may be a user-friendly name to call the sample or sequence. The reads and mitogenomes can be fetched 
 from the different NCBI databases is their accession are provided (them are detected automatically).
 
-
+## Mitogenomes annotation
+We recommend use a common nomenclature for the mitogenes which is not implemented in all the mitogenomes deposited
+in the NCBI Nucleotide database, if the accession is provided to fetch the sequence and its annotation, these names
+will be used by default. The abbreviations that use for the different genes are the following:
+- alias_mt#_CYTB: Cytochrome B.
+- alias_mt#_COX#: Cytochrome C Oxidase (1, 2 and 3).
+- alias_mt#_ND#: NADH:Ubiquinone Oxidoreductase Core Subunit (1, 2, 3, 4, 5 and 6).
+- alias_mt#_ATP#: ATP Synthase Membrane Subunit (6 and 8). 
