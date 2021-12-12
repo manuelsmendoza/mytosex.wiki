@@ -115,7 +115,7 @@ All the samples and sequences, including other species mitogenomes and the refer
 identify them. It may be a user-friendly name to call the sample or sequence. The reads and mitogenomes can be fetched 
 from the different NCBI databases is their accession are provided (them are detected automatically).
 
-## Mitogenomes annotation
+# Mitogenomes annotation
 We recommend use a common nomenclature for the mitogenes which is not implemented in all the mitogenomes deposited
 in the NCBI Nucleotide database, if the accession is provided to fetch the sequence and its annotation, these names
 will be used by default. The abbreviations that use for the different genes are the following:
@@ -123,3 +123,5 @@ will be used by default. The abbreviations that use for the different genes are 
 - alias_mt#_COX#: Cytochrome C Oxidase (1, 2 and 3).
 - alias_mt#_ND#: NADH:Ubiquinone Oxidoreductase Core Subunit (1, 2, 3, 4, 5 and 6).
 - alias_mt#_ATP#: ATP Synthase Membrane Subunit (6 and 8). 
+
+# Artificial neural network training
