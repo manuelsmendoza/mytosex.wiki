@@ -124,8 +124,18 @@ will be used by default. The abbreviations that use for the different genes are 
 - alias_mt#_ND#: NADH:Ubiquinone Oxidoreductase Core Subunit (1, 2, 3, 4, 5 and 6).
 - alias_mt#_ATP#: ATP Synthase Membrane Subunit (6 and 8). 
 
-# Artificial neural network training
+# Artificial neural network 
 The double uniparental inheritance of mitogenomes is a mechanism present in some marine mussels and clams 
 (from Orders [Mytiloida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=6546&lvl=3&lin=f&keep=1&srchmode=1&unlock) 
 and [Venerida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=6580&lvl=3&lin=f&keep=1&srchmode=1&unlock)) 
 and freshwater mussels (Order [Unionida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=47521&lvl=3&lin=f&keep=1&srchmode=1&unlock)).
+We found information (HTS reads) from four species: manila clam (*Ruditapes philippinarum*), grooved carpet-shell clam
+(*Ruditapes decussatus*), blue mussel (*Mytilus edulis*) and Asian green mussel (*Perna viridis*) after filtering by
+taxonomy, individual samples with sex information and sequencing strategy. Only a couple of these species have both 
+mitogenomes sequenced completly i.e. *M. edulis* and *R. phillipinarum* so we used them to train and test the 
+artificial neural network.
+
+There were a huge difference in the number of reads sequenced for each one of the species. The libraries of 
+*R. phillipinarum* have 1.9M of reads. By contrast, the samples of *M. edulis* had 48.3M. This fact made impossible to
+perform the phylogenetic analysis of manila clam genes because there were too few genes to assemble the complete 
+coding sequences.
