@@ -1,20 +1,20 @@
 # Introduction
-There are many genes whose expression is strongly influence by the sex, introducing some bias in the results of gene 
-expression analysis and make necessary the individual sexation of each sample previously to sequencing. However, the 
-sex determination in some marine invertebrates involved the observation of gametes or mature gonads which are no 
-always available so here we present a novel tools to determine the sex of marine bivalves based on a special mechanisms 
-of mitochondria inheritance. Our tool filter the reads that belong to the mitogenomes from the rest of RNA-Seq reads 
-and after that quantify multiple metrics to infer the sex of the individual sex. Furthermore, we also implemented 
-additional analysis to bring more support to the results, the first is based on dimensional reduction of multiple 
-metrics quantified previously and, the other, is a phylogenetic analysis of protein-coding genes extracted from the 
-samples and from other species.
+There are many genes whose expression is strongly influenced by the sex, introducing some bias in gene expression 
+analysis and making necessary the individual sexation of each sample previously to sequencing. However, the sex 
+determination in some marine invertebrates involved the observation of gametes or mature gonads, which are not 
+always available, so here we present a novel tool to determine the sex of marine bivalves based on a special 
+mechanism of mitochondria inheritance. Our tool filters the reads that belong to the mitogenomes from the rest of 
+RNA-Seq reads and then quantifies multiple metrics to infer the sex of the individual sex. Furthermore, we also 
+implemented additional analysis to bring more support to the results. The first is based on dimensional reduction of 
+multiple metrics quantified previously and, the other is a phylogenetic analysis of protein-coding genes extracted 
+from the samples and other species.
 
 The metrics that we use to predict the sex of the samples as input for the neural network are the following:
 - Genome coverage: Percentage of positions covered by at least one read. 
 - Mean sequencing depth: Number of reads that support each sequence position (in average).
 - Sequencing depth uniformity: Dispersion of sequencing depth along the sequence. 
 
-More information about this metrics are discussed in the following article: 
+More information about these metrics are discussed in the following article: 
 [Sims *et al*., 2014](https://www.nature.com/articles/nrg3642).
 
 ## Example
@@ -22,9 +22,10 @@ In this case, we have a genome of reference with 25bp of length, and we have seq
 The alignment of these reads is showed below. In the bottom is calculated the sequencing depth of each position. The
 sequencing depth of each nucleotide can vary from 0 to the number of reads sequenced.
 
-In this case, the coverage of the genome was 100% because all the positions are covered by at least one read, and the
-sequencing depth in average was 1.6 (the mean os depth at each position). Finally, the uniformity of the depth was 
-estimated using the Gini coefficient, whose value was 0.24; that indicates a relative equality of the coverage. 
+In this case, the genome coverage was 100% because all the positions are covered by at least one read, and the 
+sequencing depth in average was 1.6 (the mean os depth at each position). Finally, the depth uniformity was estimated 
+using the Gini coefficient, whose value was 0.24; that indicates a relative equality of the coverage. 
+
 ```text
 seq:	AACTTGAAACATAAGCGTGTGGCTA
 ```
@@ -41,26 +42,29 @@ sqd:	1111112333222223211111111
 # Implementation and usage
 `MyToSex` is an open-source tools written in [Python3](https://www.python.org) that requires multiple modules.
 This tool can be installed as follows.
+
 ```shell
 # Clone the repository
 git clone https://github.com/manuelsmendoza/mytosex.git
 
 # Create the conda environment
-cd mytosex && conda env create --file environment.yaml
+cd mytosex && conda create --name mytosex_test --file environment.txt 
 
-# Add it to the PATH
-export PATH=$PATH:$PWD
+# Activate the environment
+conda activate mytosex_test 
 ```
 
-To use `MyToSex` we only need a [`yaml`](https://yaml.org) file containing the settings value to run the analysis.
+To use MyToSex, create a file containing the information required for the analysis and pass it as a positional argument 
+as we have specified below. To see more information about the settings file, check it in the
+[wiki](https://github.com/manuelsmendoza/mytosex/wiki).
+
 ```shell
-# Using example
-python mytosex.py settings.yaml
+python3 mytosex.py settings.yaml
 ```
-
+## Settings file
 These values can be classified in five different statements:
-1. **Resources** (Optional): Assign the computational resources (number of threads and maximum memory) to use. If this 
-   information is not provided, then all the threads and the whole memory will be employed.
+1. **Resources** (Optional): Assign the computational resources (number of threads and maximum memory). If this 
+   information is not provided, all the threads and the whole memory will be employed.
    ```text
    numb_threads: 24
    max_memory: 32
@@ -115,7 +119,8 @@ All the samples and sequences, including other species mitogenomes and the refer
 identify them. It may be a user-friendly name to call the sample or sequence. The reads and mitogenomes can be fetched 
 from the different NCBI databases is their accession are provided (them are detected automatically).
 
-# Mitogenomes annotation
+
+## Mitogenomes annotation
 We recommend use a common nomenclature for the mitogenes which is not implemented in all the mitogenomes deposited
 in the NCBI Nucleotide database, if the accession is provided to fetch the sequence and its annotation, these names
 will be used by default. The abbreviations that use for the different genes are the following:
@@ -124,18 +129,57 @@ will be used by default. The abbreviations that use for the different genes are 
 - alias_mt#_ND#: NADH:Ubiquinone Oxidoreductase Core Subunit (1, 2, 3, 4, 5 and 6).
 - alias_mt#_ATP#: ATP Synthase Membrane Subunit (6 and 8). 
 
-# Artificial neural network 
-The double uniparental inheritance of mitogenomes is a mechanism present in some marine mussels and clams 
+## Artificial neural network 
+The double uniparental inheritance of mitogenomes is a mechanism present in some marine mussels and clams. 
 (from Orders [Mytiloida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=6546&lvl=3&lin=f&keep=1&srchmode=1&unlock) 
 and [Venerida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=6580&lvl=3&lin=f&keep=1&srchmode=1&unlock)) 
 and freshwater mussels (Order [Unionida](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=47521&lvl=3&lin=f&keep=1&srchmode=1&unlock)).
 We found information (HTS reads) from four species: manila clam (*Ruditapes philippinarum*), grooved carpet-shell clam
 (*Ruditapes decussatus*), blue mussel (*Mytilus edulis*) and Asian green mussel (*Perna viridis*) after filtering by
 taxonomy, individual samples with sex information and sequencing strategy. Only a couple of these species have both 
-mitogenomes sequenced completly i.e. *M. edulis* and *R. phillipinarum* so we used them to train and test the 
+mitogenomes sequenced completely, i.e. *M. edulis* and *R. phillipinarum* so we used them to train and test the 
 artificial neural network.
 
-There were a huge difference in the number of reads sequenced for each one of the species. The libraries of 
-*R. phillipinarum* have 1.9M of reads. By contrast, the samples of *M. edulis* had 48.3M. This fact made impossible to
+There was a huge difference in the number of reads sequenced for each species. The libraries of 
+*R. phillipinarum* have 1.9M of reads. By contrast, the samples of *M. edulis* had 48.3M. This fact made it impossible to
 perform the phylogenetic analysis of manila clam genes because there were too few genes to assemble the complete 
 coding sequences.
+
+## Analysis output
+The output generate has the following strcutre:
+
+```text
+mytosex_result
+|-- data
+|  |-- align_stats.tsv
+|  |-- msa
+`-- results.tsv
+```
+
+- **data** (directory): A directory containing information about the alignments stats and the gene-trees.
+  - align_stats.tsv (file): Summary of the alignment statistics used for the prediction using the neural network.
+    ```text
+    sample	mtfcov	mtmcov	mtfmd	mtmmd	mtfgi	mtmgi
+    MedF45	96.5781	33.8203	7141.78	17.58	0.5593	0.9425
+    MedF49	99.3192	86.6763	8889.41	74.20	0.4935	0.8512
+    MedF52	99.6656	33.6640	9342.07	24.19	0.5026	0.9458
+    MedM31	98.3637	93.9153	3596.86	2107.04	0.6348	0.8801
+    MedM37	98.9907	98.4007	2539.29	5712.72	0.6593	0.4964
+    MedM40	97.7784	85.7744	2782.13	2128.21	0.6374	0.8808
+    ```
+  - msa (directory): The results of the phylogenetic analysis i.e. the sequences of the genes (`geneName.fasta`) and the
+    phylogenetic tree in newick format (`geneName.fasta.raxml.bestTreeCollapsed`). 
+    ```text
+    ((((MedF49_mtm_COX1:0.008557,(MedM37_mtm_COX1:0.005141,(med_mtm_COX1:0.007449,MedF49_mtm_COX1.1:0.005022):0.003096):0.002674):0.006137,((mtr_mtm_COX1:0.282718,((mtr_mtf_COX1:0.141422,((cgi_mt_COX1:13.836890,mca_mtf_COX1:0.000001):0.136354,((mse_mtm_COX1:0.283001,mse_mtf_COX1:0.349553):3.468455,mca_mtm_COX1:0.405446):0.336197):0.184282):0.043661,(MedM31_mtf_COX1:0.000001,MedM37_mtf_COX1:0.000001,(mga_mtf_COX1:0.007411,(MedF49_mtf_COX1:0.001381,(MedM40_mtf_COX1:0.000671,(med_mtf_COX1:0.000670,(MedF52_mtf_COX1:0.000001,MedF45_mtf_COX1:0.000001):0.002000):0.002702):0.001986):0.000626):0.002060):0.140925):0.153585):0.181751,mga_mtm_COX1:0.059057):0.078585):0.013026,MedF49_mtm_COX1.2:0.000001):0.004609,MedM40_mtm_COX1:0.003872,MedF45_mtm_COX1:0.000001,MedF52_mtm_COX1:0.000001,MedM31_mtm_COX1:0.001732);
+    ```
+- **results.tsv** (file): It is a summary containinig the name of the sample, the prediction of the sex, the sexual 
+  index and the components of UMAP.
+```text
+sample	sex	sindex	umapx	umapy
+MedF45	Female	0.3502	6.3447	-4.2188
+MedF49	Female	0.8727	7.4416	-3.2908
+MedF52	Female	0.3378	7.3536	-4.1654
+MedM31	Male	0.9548	5.7352	-2.5487
+MedM37	Male	0.9940	6.4773	-2.4543
+MedM40	Male	0.8772	6.3211	-3.2528
+```
