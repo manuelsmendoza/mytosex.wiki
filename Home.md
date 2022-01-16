@@ -183,3 +183,42 @@ MedM31	Male	0.9548	5.7352	-2.5487
 MedM37	Male	0.9940	6.4773	-2.4543
 MedM40	Male	0.8772	6.3211	-3.2528
 ```
+
+### Plotting the output
+```R
+# Attach the packages
+library(readr)
+library(ggplot2)
+library(patchwork)
+
+# Load the data to plot
+result_tbl <- read_delim(file = "/path_to/mytosex_result/results.tsv", delim = "\t", col_types = "cfddd")
+
+# Plot the sexual index
+sindex_plot <- ggplot(data = result_tbl) +
+  geom_rect(mapping = aes(xmin = -Inf, xmax = Inf, ymin = 0.6, ymax = 0.9), fill = "lightgrey", alpha = 0.1) +
+  geom_boxplot(mapping = aes(x = sex, y = sindex, fill = sex), alpha = 0.25) +
+  geom_point(mapping = aes(x = sex, y = sindex, fill = sex), shape = 21, size = 2.5, position = position_jitter(width = 0.25)) +
+  ggtitle(label = "A") +
+  theme(panel.background = element_blank(), 
+        panel.border = element_rect(fill = NA, colour = "black", size = 0.5),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.title.x = element_blank(),
+        legend.position = "none")
+
+# Plot the UMAP result
+umap_plot <- ggplot(data = result_tbl) +
+  geom_point(mapping = aes(x = umapx, y = umapy, fill = sex), shape = 21, size = 2.5) +
+  ggtitle(label = "B") +
+  theme(panel.background = element_blank(), 
+        panel.border = element_rect(fill = NA, colour = "black", size = 0.5), 
+        axis.ticks = element_blank(), 
+        axis.text = element_blank(),
+        axis.title = element_blank(), 
+        legend.key = element_blank(), 
+        legend.title = element_blank())
+
+# Make a pane with all the plots
+sindex_plot + umap_plot + plot_layout(ncol = 2, nrow = 1, widths = c(0.3, 1), guides = "collect")
+```
