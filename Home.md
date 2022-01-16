@@ -225,7 +225,7 @@ umap_plot <- ggplot(data = result_tbl) +
         legend.title = element_blank())
 
 # Plot ATP6 genetree
-genetree_plot <- ggplot(vert.tree, aes(x, y)) + 
+genetree_plot <- ggplot(tree, aes(x, y)) + 
   ggtitle(label = "C") +
   geom_tree() + 
   geom_tiplab(size = 3) + 
