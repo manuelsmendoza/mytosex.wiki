@@ -189,10 +189,15 @@ MedM40	Male	0.8772	6.3211	-3.2528
 # Attach the packages
 library(readr)
 library(ggplot2)
+library(treeio)
+library(ggtree)
+library(ape)
 library(patchwork)
 
 # Load the data to plot
-result_tbl <- read_delim(file = "/path_to/mytosex_result/results.tsv", delim = "\t", col_types = "cfddd")
+result_tbl <- read_delim(file = "~/Desktop/mytosex_result/results.tsv", delim = "\t", col_types = "cfddd")
+tree_text <- "(((mtr_mtf_ATP6:0.133345,(mca_mtf_ATP6:0.246735,(MedM40_mtf_ATP6:0.005459,MedF49_mtf_ATP6:0.001354,(MedF45_mtf_ATP6:0.020092,med_mtf_ATP6:0.002737,((mse_mtf_ATP6:0.504083,mse_mtm_ATP6:0.122829):3.315627,rph_mtf_ATP6:8.503156):1.680810,MedF52_mtf_ATP6:0.000001,MedF45_mtf_ATP6.1:0.000001):0.004096,(mga_mtf_ATP6:0.002767,(MedM37_mtf_ATP6:0.000001,MedM31_mtf_ATP6:0.000001):0.002779):0.001342):0.085134):0.040679):0.041445,mca_mtm_ATP6:0.907819):0.066568,mtr_mtm_ATP6:0.188816,(cgi_mt_ATP6:12.670376,(((((med_mtm_ATP6:0.007078,(MedF49_mtm_ATP6:0.000001,MedM31_mtm_ATP6.1:0.001900):0.004279,MedM37_mtm_ATP6:0.000001):0.020253,MedM40_mtm_ATP6:0.000001):0.006472,MedM40_mtm_ATP6.1:0.000001):0.003552,MedM31_mtm_ATP6:0.002806):0.070388,mga_mtm_ATP6:0.040895):0.055934):0.079141);"
+tree <- read.tree(text = tree_text)
 
 # Plot the sexual index
 sindex_plot <- ggplot(data = result_tbl) +
@@ -219,6 +224,15 @@ umap_plot <- ggplot(data = result_tbl) +
         legend.key = element_blank(), 
         legend.title = element_blank())
 
+# Plot ATP6 genetree
+genetree_plot <- ggplot(vert.tree, aes(x, y)) + 
+  ggtitle(label = "C") +
+  geom_tree() + 
+  geom_tiplab(size = 3) + 
+  geom_treescale(linesize = 0.5) + 
+  theme_tree()
+
+
 # Make a pane with all the plots
-sindex_plot + umap_plot + plot_layout(ncol = 2, nrow = 1, widths = c(0.3, 1), guides = "collect")
+sindex_plot + umap_plot + genetree_plot + plot_layout(ncol = 3, nrow = 1, widths = c(0.4, 1, 1.6), guides = "collect")
 ```
